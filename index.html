@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Google+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 *, *::before, *::after { box-sizing: border-box; }
@@ -63,6 +63,7 @@ body {
   overflow-x: hidden;
 }
 ::selection { background: rgba(124,108,255,0.35); }
+h1, h2, h3, .nav-title { font-family: 'Google Sans', Barlow, sans-serif; }
 a { text-decoration: none; }
 ul { margin: 0; padding: 0; }
 
@@ -147,6 +148,26 @@ section { padding: 84px 40px; }
   background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.1);
   padding: 6px 13px; border-radius: 8px;
+}
+
+/* ---------- On-stage slider ---------- */
+.stage-slider { margin-bottom:44px; position:relative; height:380px; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,0.09); background:#0b0b11; }
+.stage-slide { position:absolute; inset:0; margin:0; opacity:0; transition:opacity .7s ease; pointer-events:none; }
+.stage-slide.is-active { opacity:1; pointer-events:auto; }
+.stage-slide img { width:100%; height:100%; object-fit:cover; display:block; }
+.stage-slide figcaption { position:absolute; left:28px; right:120px; bottom:24px; z-index:2; font-family:'Google Sans',Barlow,sans-serif; font-size:22px; font-weight:700; color:#fff; letter-spacing:-0.3px; }
+.stage-shade { position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(8,8,12,0) 35%,rgba(8,8,12,0.55) 70%,rgba(8,8,12,0.92) 100%); }
+.stage-badge { position:absolute; left:28px; top:22px; z-index:2; display:inline-flex; align-items:center; gap:8px; font-family:'Roboto Mono',monospace; font-size:11.5px; color:#cfd0ff; background:rgba(8,8,12,0.72); border:1px solid rgba(124,132,255,0.45); padding:5px 11px; border-radius:999px; backdrop-filter:blur(6px); }
+.stage-nav { position:absolute; top:50%; transform:translateY(-50%); z-index:3; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,0.18); background:rgba(8,8,12,0.55); color:#fff; font-size:24px; line-height:1; cursor:pointer; backdrop-filter:blur(6px); }
+.stage-nav:hover { background:rgba(99,108,255,0.45); }
+.stage-nav.prev { left:16px; } .stage-nav.next { right:16px; }
+.stage-dots { position:absolute; right:28px; bottom:30px; z-index:3; display:flex; gap:8px; }
+.stage-dots button { width:9px; height:9px; padding:0; border:0; border-radius:999px; background:rgba(255,255,255,0.35); cursor:pointer; transition:width .3s, background .3s; }
+.stage-dots button[aria-selected="true"] { width:24px; background:#9aa0ff; }
+@media (max-width: 640px) {
+  .stage-slider { height:260px; }
+  .stage-slide figcaption { font-size:16px; right:28px; bottom:44px; }
+  .stage-dots { left:28px; right:auto; bottom:20px; }
 }
 
 /* ---------- Responsive ---------- */
@@ -449,7 +470,7 @@ section { padding: 84px 40px; }
             <h3 style="margin:0;font-size:20px;font-weight:700;color:#f2f2f7;">Staff Software Engineer · Lead Android <span style="color:#7c84ff;">@ Honest</span></h3>
             <span style="font-family:'Roboto Mono',monospace;font-size:12.5px;color:#8a8a98;background:rgba(255,255,255,0.04);padding:4px 10px;border-radius:7px;">Apr 2020 — Oct 2025</span>
           </div>
-          <p style="margin:5px 0 0;font-size:13.5px;color:#8a8a98;">Phrom Phong, Bangkok</p>
+          <p style="margin:5px 0 0;font-size:13.5px;color:#8a8a98;">Phrom Phong, Bangkok · <a href="https://play.google.com/store/apps/details?id=com.honestbank.android" target="_blank" rel="noopener" style="color:#9aa0ff;">Google Play ↗</a></p>
           <p style="margin:10px 0 0;font-size:14.5px;color:#b3b3c0;line-height:1.6;">Technical lead for Android on a cross-border fintech card product.</p>
           <ul style="margin:12px 0 0;padding-left:18px;color:#a6a6b4;font-size:14.5px;line-height:1.7;list-style:disc;">
             <li>Built the Android app from scratch; set architecture and championed Jetpack Compose &amp; Kotlin Multiplatform.</li>
@@ -492,8 +513,8 @@ section { padding: 84px 40px; }
             <h3 style="margin:0;font-size:20px;font-weight:700;color:#f2f2f7;">Mobile Team Lead · Android <span style="color:#7c84ff;">@ Eatigo</span></h3>
             <span style="font-family:'Roboto Mono',monospace;font-size:12.5px;color:#8a8a98;background:rgba(255,255,255,0.04);padding:4px 10px;border-radius:7px;">Apr 2017 — Apr 2019</span>
           </div>
-          <p style="margin:5px 0 0;font-size:13.5px;color:#8a8a98;">Ekamai, Bangkok</p>
-          <p style="margin:10px 0 0;font-size:14.5px;color:#b3b3c0;line-height:1.6;">Leading the mobile team behind the restaurant-reservation app.</p>
+          <p style="margin:5px 0 0;font-size:13.5px;color:#8a8a98;">Ekamai, Bangkok · <a href="https://apps.apple.com/th/app/eatigo/id879030389" target="_blank" rel="noopener" style="color:#9aa0ff;">App Store ↗</a> · <a href="https://play.google.com/store/search?q=eatigo&amp;c=apps&amp;hl=en" target="_blank" rel="noopener" style="color:#9aa0ff;">Google Play ↗</a></p>
+          <p style="margin:10px 0 0;font-size:14.5px;color:#b3b3c0;line-height:1.6;">Leading the mobile team behind the restaurant-reservation app (<b style="color:#cfd0ff;">5M+</b> Android downloads).</p>
           <ul style="margin:12px 0 0;padding-left:18px;color:#a6a6b4;font-size:14.5px;line-height:1.7;list-style:disc;">
             <li>Led a cross-functional mobile team of 6–10 engineers (iOS &amp; Android) delivering on schedule.</li>
             <li>Rebuilt the Eatigo Android app from scratch with MVVM, Clean Architecture &amp; modularization.</li>
@@ -672,6 +693,7 @@ section { padding: 84px 40px; }
           </div>
           <p style="margin:8px 0 12px;font-size:13.5px;color:#9a9aa8;line-height:1.6;">SE Asia's premier freelance platform — <b style="color:#cfd0ff;">1.2M</b> monthly active users across 600+ service categories.</p>
           <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="tag">Flutter</span><span class="tag">iOS · Android</span></div>
+          <div style="margin-top:12px;font-family:'Roboto Mono',monospace;font-size:12px;"><a href="https://apps.apple.com/th/app/fastwork-com-portfolio-jobs/id6803826504" target="_blank" rel="noopener" style="color:#9aa0ff;">App Store ↗</a> · <a href="https://play.google.com/store/apps/details?id=com.fastwork.pro&amp;hl=en" target="_blank" rel="noopener" style="color:#9aa0ff;">Google Play ↗</a></div>
         </div>
       </div>
 
@@ -686,6 +708,7 @@ section { padding: 84px 40px; }
           </div>
           <p style="margin:8px 0 12px;font-size:13.5px;color:#9a9aa8;line-height:1.6;">Credit card issuing application built on Jetpack Compose &amp; Kotlin Multiplatform — <b style="color:#cfd0ff;">2M+</b> downloads.</p>
           <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="tag">Kotlin</span><span class="tag">KMP · Fintech</span></div>
+          <div style="margin-top:12px;font-family:'Roboto Mono',monospace;font-size:12px;"><a href="https://play.google.com/store/apps/details?id=com.honestbank.android" target="_blank" rel="noopener" style="color:#9aa0ff;">Google Play ↗</a></div>
         </div>
       </div>
 
@@ -712,8 +735,9 @@ section { padding: 84px 40px; }
             <h3 style="margin:0;font-size:17px;font-weight:700;color:#f2f2f7;">Eatigo</h3>
             <span style="font-size:11px;font-family:'Roboto Mono',monospace;color:#3fd07f;">Live</span>
           </div>
-          <p style="margin:8px 0 12px;font-size:13.5px;color:#9a9aa8;line-height:1.6;">Restaurant reservation app — rebuilt the Android client from scratch for performance &amp; scale.</p>
+          <p style="margin:8px 0 12px;font-size:13.5px;color:#9a9aa8;line-height:1.6;">Restaurant reservation app — rebuilt the Android client from scratch for performance &amp; scale. <b style="color:#cfd0ff;">5M+</b> Android downloads.</p>
           <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="tag">Android</span><span class="tag">MVVM</span></div>
+          <div style="margin-top:12px;font-family:'Roboto Mono',monospace;font-size:12px;"><a href="https://apps.apple.com/th/app/eatigo/id879030389" target="_blank" rel="noopener" style="color:#9aa0ff;">App Store ↗</a> · <a href="https://play.google.com/store/search?q=eatigo&amp;c=apps&amp;hl=en" target="_blank" rel="noopener" style="color:#9aa0ff;">Google Play ↗</a></div>
         </div>
       </div>
 
@@ -740,8 +764,9 @@ section { padding: 84px 40px; }
             <h3 style="margin:0;font-size:17px;font-weight:700;color:#f2f2f7;">Happy Family</h3>
             <span style="font-size:11px;font-family:'Roboto Mono',monospace;color:#8a8a98;">Game</span>
           </div>
-          <p style="margin:8px 0 12px;font-size:13.5px;color:#9a9aa8;line-height:1.6;">Financial-education working-simulator game for iOS, built with Unity.</p>
+          <p style="margin:8px 0 12px;font-size:13.5px;color:#9a9aa8;line-height:1.6;">Financial-education working-simulator game for iOS, built in Unity in collaboration with Kenan Foundation Asia.</p>
           <div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="tag">Unity</span><span class="tag">iOS</span></div>
+          <div style="margin-top:12px;font-family:'Roboto Mono',monospace;font-size:12px;"><a href="https://kenan-asia.org/th/%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%99%E0%B8%B4%E0%B8%98%E0%B8%B4%E0%B8%84%E0%B8%B5%E0%B8%99%E0%B8%B1%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AD%E0%B9%80%E0%B8%8B%E0%B8%B5%E0%B8%A2/" target="_blank" rel="noopener" style="color:#9aa0ff;">Kenan Foundation Asia ↗</a></div>
         </div>
       </div>
 
@@ -813,13 +838,41 @@ section { padding: 84px 40px; }
 
 <!-- ===================== SPEAKING & AWARDS ===================== -->
 <section id="speaking" class="divider" style="background:#08080c;">
-  <div class="inner" style="margin-bottom:44px;position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);">
-    <img src="assets/ta-speaking.jpg" alt="Theerasan speaking at Google I/O Extended Bangkok" style="width:100%;height:380px;object-fit:cover;object-position:center 38%;display:block;">
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,0) 35%,rgba(8,8,12,0.55) 70%,rgba(8,8,12,0.92) 100%);"></div>
-    <div style="position:absolute;left:28px;bottom:24px;right:28px;">
-      <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Roboto Mono',monospace;font-size:11.5px;color:#9aa0ff;background:rgba(99,108,255,0.18);border:1px solid rgba(124,132,255,0.35);padding:5px 11px;border-radius:999px;margin-bottom:10px;">📍 On stage</div>
-      <div style="font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.3px;">"Sleep Tight, Sleep with Tests" — Google I/O Extended Bangkok 2023</div>
-    </div>
+  <!-- On-stage photo slider. To add a photo: copy one <figure class="stage-slide"> block. -->
+  <div class="inner stage-slider" id="stage-slider" aria-roledescription="carousel" aria-label="On stage photos">
+    <figure class="stage-slide is-active">
+      <img src="assets/speaking-2026-panel.jpg" alt="Theerasan answering questions on the speaker panel at Flutter Meetup 2026" loading="lazy" style="object-position:center 35%;">
+      <figcaption>Speaker panel Q&amp;A — Flutter Meetup 2026</figcaption>
+    </figure>
+    <figure class="stage-slide">
+      <img src="assets/ta-speaking.jpg" alt="Theerasan speaking at Google I/O Extended Bangkok 2023" loading="lazy" style="object-position:center 38%;">
+      <figcaption>"Sleep Tight, Sleep with Tests" — Google I/O Extended Bangkok 2023</figcaption>
+    </figure>
+    <figure class="stage-slide">
+      <img src="assets/speaking-2023-stage.jpg" alt="Theerasan presenting at the Google I/O Extended podium, Bangkok 2023" loading="lazy" style="object-position:center 42%;">
+      <figcaption>Presenting at Google I/O Extended Bangkok 2023</figcaption>
+    </figure>
+    <figure class="stage-slide">
+      <img src="assets/speaking-2020-stage.jpg" alt="Theerasan presenting Does Your Espresso Need Some Kakao? at Android Bangkok Conference 2020" loading="lazy" style="object-position:center 48%;">
+      <figcaption>"Does Your Espresso Need Some Kakao?" — Android Bangkok Conference 2020</figcaption>
+    </figure>
+    <figure class="stage-slide">
+      <img src="assets/speaking-2020-closeup.jpg" alt="Theerasan speaking with a microphone at Android Bangkok Conference 2020" loading="lazy" style="object-position:center 30%;">
+      <figcaption>Speaking at Android Bangkok Conference 2020</figcaption>
+    </figure>
+    <figure class="stage-slide">
+      <img src="assets/speaking-2018-stage.jpg" alt="Theerasan presenting Android Jetpack AndroidX on the GDG Thailand stage, 2018" loading="lazy" style="object-position:center 55%;">
+      <figcaption>"Android Jetpack AndroidX" — Google I/O BKK 2018 · my first talk</figcaption>
+    </figure>
+    <figure class="stage-slide">
+      <img src="assets/speaking-2018-group.jpg" alt="Speakers and organizers with the audience at Google I/O BKK 2018" loading="lazy" style="object-position:center 62%;">
+      <figcaption>With fellow speakers and the GDG Thailand crowd — Google I/O BKK 2018</figcaption>
+    </figure>
+    <div class="stage-shade"></div>
+    <div class="stage-badge">📍 On stage</div>
+    <button class="stage-nav prev" type="button" aria-label="Previous photo">‹</button>
+    <button class="stage-nav next" type="button" aria-label="Next photo">›</button>
+    <div class="stage-dots" role="tablist"></div>
   </div>
   <div class="inner" style="display:flex;gap:54px;flex-wrap:wrap;">
     <!-- Speaking -->
@@ -995,6 +1048,41 @@ section { padding: 84px 40px; }
 <script>
 // Footer year
 document.getElementById('footer-year').textContent = '© ' + new Date().getFullYear() + ' · Built with care in Bangkok';
+
+// On-stage slider: arrows, dots, swipe, autoplay (paused on hover / reduced motion)
+(function stageSlider() {
+  const root = document.getElementById('stage-slider');
+  if (!root) return;
+  const slides = [...root.querySelectorAll('.stage-slide')];
+  const dotsBox = root.querySelector('.stage-dots');
+  if (slides.length < 2) { root.querySelectorAll('.stage-nav').forEach(b => b.hidden = true); return; }
+  let i = 0, timer = null;
+  const dots = slides.map((_, n) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.setAttribute('role', 'tab'); d.setAttribute('aria-label', 'Photo ' + (n + 1));
+    d.addEventListener('click', () => { go(n); restart(); });
+    dotsBox.appendChild(d); return d;
+  });
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    dots.forEach((d, k) => d.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function restart() { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 5000); }
+  root.querySelector('.prev').addEventListener('click', () => { go(i - 1); restart(); });
+  root.querySelector('.next').addEventListener('click', () => { go(i + 1); restart(); });
+  root.addEventListener('mouseenter', () => clearInterval(timer));
+  root.addEventListener('mouseleave', restart);
+  let x0 = null;
+  root.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+  });
+  go(0); restart();
+})();
 
 // Contribution graph: real GitHub levels for the last 28 weeks (31 May – 7 Dec 2026).
 // One string per week, Sunday first; 0–4 = GitHub's level, "." = no day.
